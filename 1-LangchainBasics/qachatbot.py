@@ -10,8 +10,8 @@ import os
 st.set_page_config(page_title="Simple Langchain Chatbot with groq",page_icon="")
 
 ## Title
-st.title("Simple Langchain ChatBot with groq")
-st.markdown("Learn Langchain basics wih Groq's ultra preference")
+st.title("Simple Langchain ChatBot")
+st.markdown("Learn Chat Enjoy :)")
 
 with st.sidebar:
     st.header("settings")
