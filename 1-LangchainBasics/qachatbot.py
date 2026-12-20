@@ -3,7 +3,7 @@ from langchain.chat_models import init_chat_model
 from langchain_groq import ChatGroq
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.messages import HumanMessage,AIMessage
-from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 import os
 
 ## Page config
@@ -52,8 +52,9 @@ def get_chain(api_key, model_name):
 
     #Create prompt Template 
     prompt = ChatPromptTemplate.from_messages([
-        ("system", "you are a helpful assistant powered by Groq. Answer quesions clearly and constantly"),
-        ("user","{question}")
+    ("system", "You are a helpful assistant powered by Groq. Answer questions clearly and consistently."),
+    MessagesPlaceholder(variable_name="history"),
+    ("human", "{question}")
     ])
 
     ##create chain
@@ -88,8 +89,17 @@ else:
             full_response = ""
 
             try:
+
+                history = []
+
+                for message in st.session_state.messages[:-1]:
+                 if message["role"] == "user":
+                    history.append(HumanMessage(content=message["content"]))
+                 else:
+                    history.append(AIMessage(content=message["content"]))
+
                 #stream reponse from groq
-                for chunk in chain.stream({"question": question}):
+                for chunk in chain.stream({"question": question,"history": history}):
                     full_response += chunk
                     message_placeholder.markdown(full_response + " ")
 
