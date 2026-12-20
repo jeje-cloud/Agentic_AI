@@ -47,6 +47,7 @@ def get_chain(api_key, model_name):
              model_name=model_name,
              temperature=0.7,
              streaming=True
+             max_tokens=700
             )   
 
     #Create prompt Template 
