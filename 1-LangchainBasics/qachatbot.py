@@ -17,7 +17,7 @@ with st.sidebar:
     st.header("settings")
 
     ## API Key
-    api_key=st.text_input("GROQ_API_KEY", type="password", help="GET free API key at console.groq.com")
+    api_key = st.secrets.get("GROQ_API_KEY", "")
 
     ##Model selection
     model_name=st.selectbox(
