@@ -46,7 +46,7 @@ def get_chain(api_key, model_name):
              groq_api_key=api_key,
              model_name=model_name,
              temperature=0.7,
-             streaming=True
+             streaming=True,
              max_tokens=700
             )   
 
